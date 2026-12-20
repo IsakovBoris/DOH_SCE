@@ -1,0 +1,24 @@
+{
+  "providers": [
+    "AdGuard",
+    "Cloudflare",
+    "Google",
+    "Quad9"
+  ],
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "cohort_size": 2350,
+  "calibration_size": 470,
+  "folds": 5,
+  "attack_sample_size": 201,
+  "epochs": 30,
+  "bootstrap_repetitions": 500,
+  "purpose": "Subset replication: four benign sources x two DGA modes; not complete paper replication",
+  "primary_protocol": "2350 unique raw-float32 benign vectors, 1880/470 five folds; separate470 calibration groups",
+  "row_protocol": "2350 original benign rows, seed42; leakage diagnostic only",
+  "sensitivities": "Prespecified seed42 fold0 per provider: lr1e-4,lr1e-2,sigmoid; no selection using test",
+  "assumptions": "ReLU hidden, linear output except explicit sigmoid diagnostic; Dense-BN-activation; train-only MinMax without clipping; train-median imputation; last epoch; Adam epsilon1e-7; BN .99/.001"
+}

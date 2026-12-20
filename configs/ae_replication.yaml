@@ -1,0 +1,24 @@
+# Frozen before scoring. Canonical29 adaptation, not original NFStream16 replication.
+seeds: [42, 43, 44]
+bootstrap_repetitions: 200
+fpr_targets: [0.005, 0.01, 0.025, 0.05]
+candidates:
+  sklearn_legacy200: {backend: sklearn, epochs: 200}
+  sklearn_advancing200: {backend: sklearn, epochs: 200, advancing_rng: true, parent: sklearn_legacy200}
+  sklearn_minmax200: {backend: sklearn, epochs: 200, scaling: minmax, parent: sklearn_legacy200}
+  sklearn_batch32_200: {backend: sklearn, epochs: 200, batch_size: 32, parent: sklearn_legacy200}
+  sklearn_alpha0_200: {backend: sklearn, epochs: 200, alpha: 0, parent: sklearn_legacy200}
+  sklearn_legacy30: {backend: sklearn, epochs: 30, parent: sklearn_legacy200}
+  tf_legacy_arch30: {backend: tensorflow, epochs: 30, hidden_layers: [64, 16, 8, 16, 64], parent: sklearn_legacy30}
+  tf_paper_arch30_no_bn: {backend: tensorflow, epochs: 30, hidden_layers: [62, 9, 62], parent: tf_legacy_arch30}
+  tf_paper_arch30_bn: {backend: tensorflow, epochs: 30, hidden_layers: [62, 9, 62], batch_normalization: true, parent: tf_paper_arch30_no_bn}
+  tf_paper_minmax30: {backend: tensorflow, epochs: 30, hidden_layers: [62, 9, 62], batch_normalization: true, scaling: minmax, parent: tf_paper_arch30_bn}
+  tf_paper_batch32_30: {backend: tensorflow, epochs: 30, hidden_layers: [62, 9, 62], batch_normalization: true, scaling: minmax, batch_size: 32, parent: tf_paper_minmax30}
+  tf_paper_batch32_200: {backend: tensorflow, epochs: 200, hidden_layers: [62, 9, 62], batch_normalization: true, scaling: minmax, batch_size: 32, parent: tf_paper_batch32_30}
+  tf_paper_drop_rates30: {backend: tensorflow, epochs: 30, hidden_layers: [62, 9, 62], batch_normalization: true, scaling: minmax, batch_size: 32, drop_rates: true, parent: tf_paper_batch32_30}
+  tf_paper_sentinels30: {backend: tensorflow, epochs: 30, hidden_layers: [62, 9, 62], batch_normalization: true, scaling: minmax, batch_size: 32, undefined_indicators: true, parent: tf_paper_batch32_30}
+  tf_paper_tanh30: {backend: tensorflow, epochs: 30, hidden_layers: [62, 9, 62], batch_normalization: true, scaling: minmax, batch_size: 32, activation: tanh, parent: tf_paper_batch32_30}
+  tf_paper_sigmoid30: {backend: tensorflow, epochs: 30, hidden_layers: [62, 9, 62], batch_normalization: true, scaling: minmax, batch_size: 32, output_activation: sigmoid, parent: tf_paper_batch32_30}
+  tf_paper_clip30: {backend: tensorflow, epochs: 30, hidden_layers: [62, 9, 62], batch_normalization: true, scaling: minmax, batch_size: 32, clip: true, parent: tf_paper_batch32_30}
+  tf_paper_no_bn_batch32: {backend: tensorflow, epochs: 30, hidden_layers: [62, 9, 62], scaling: minmax, batch_size: 32, parent: tf_paper_batch32_30}
+  tf_paper_best200: {backend: tensorflow, epochs: 200, hidden_layers: [62, 9, 62], batch_normalization: true, scaling: minmax, batch_size: 32, checkpoint: best, parent: tf_paper_batch32_200}

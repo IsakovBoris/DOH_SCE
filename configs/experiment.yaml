@@ -1,0 +1,48 @@
+dataset: data/processed/canonical_flows.parquet
+output_dir: data/splits
+
+seed: 42
+ratios:
+  train: 0.70
+  validation: 0.15
+  test: 0.15
+
+# Sessions and equal 29-feature vectors stay together across all splits.
+group_on: session_and_model_features
+sessionize:
+  idle_timeout_seconds: 300
+  bidirectional: true
+
+anomaly_detection:
+  train_and_validation: benign_only
+  malicious_flows: test_only
+
+supervised_baseline:
+  random_split_statuses: [benign, known]
+  unseen_families_test_only:
+    - dnstt
+    - tcp-over-dns
+    - tuns
+    - PadCrypt
+    - Sisron
+    - Tinba
+    - Zloader
+
+models:
+  autoencoder:
+    embedding_dims: [4, 8, 12]
+    max_epochs: 200
+    patience: 20
+    min_delta: 0.00001
+    batch_size: 256
+    learning_rate: 0.001
+  isolation_forest:
+    n_estimators: 300
+    max_samples: auto
+  random_forest:
+    n_estimators: 400
+    min_samples_leaf: 1
+    balance_policy: equal_classes_and_equal_known_families
+  threshold:
+    target_validation_fpr: 0.01
+    sensitivity_percentiles: [95, 97.5, 99, 99.5]

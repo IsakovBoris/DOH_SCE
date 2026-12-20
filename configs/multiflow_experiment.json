@@ -1,0 +1,20 @@
+{
+  "primary_window_seconds": 30,
+  "window_seconds": [
+    10,
+    30,
+    60
+  ],
+  "target_false_alerts_per_client_hour": 1,
+  "seed": 42,
+  "bootstrap_repetitions": 500,
+  "min_test_captures_per_class": 2,
+  "flow_epochs": 30,
+  "data_scope": "capture/client homogeneous scenario labels; attack onset and mixed episodes unsupported until explicitly annotated",
+  "flow_schema": "uniform PCAP-derived schema; not original author16 NFStream extraction",
+  "comparison_policy": "same capture-disjoint splits and common60-second horizons; thresholds from benign validation only; no test winner selection",
+  "score_aggregation": "fixed rules max/mean/alert_fraction; empty windows never create score alarms",
+  "alert_policy": "no cooldown, one raw alert per decision; report event opportunity counts and complete monitoring exposure",
+  "statistical_policy": "bootstrap independent_capture_id with all clients and decisions; report unstable or degenerate intervals",
+  "research_status": "blocked until verified real captures and provenance satisfy readiness; synthetic tests are software checks only"
+}

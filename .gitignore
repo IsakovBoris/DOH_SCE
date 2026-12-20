@@ -1,0 +1,15 @@
+.DS_Store
+.idea/
+.venv*/
+.runtime/
+.chart-data-*
+__pycache__/
+*.pyc
+.env
+.env.*
+!.env.example
+/data/
+/results/
+/reports/
+/deliverables/
+/sources/

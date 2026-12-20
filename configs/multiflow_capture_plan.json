@@ -1,0 +1,57 @@
+{
+  "schema_version": "pcap_own16_v1",
+  "idle_timeout_seconds": 60,
+  "max_active_connections": 100000,
+  "captures": [],
+  "status": "No verified CIRA PCAP observations available yet; this is a plan, not dataset evidence.",
+  "required_per_capture": [
+    "path",
+    "capture_id",
+    "client_id",
+    "client_ip",
+    "resolvers",
+    "capture_start_utc",
+    "capture_end_utc",
+    "split",
+    "source_dataset",
+    "provider",
+    "family",
+    "binary_label",
+    "independent_capture_id",
+    "augmentation_origin_id",
+    "augmentation_status",
+    "comparison_group",
+    "review_status",
+    "reviewed_by",
+    "reviewed_at_utc",
+    "client_evidence",
+    "independence_evidence",
+    "augmentation_evidence",
+    "label_evidence",
+    "regime_evidence"
+  ],
+  "required_metadata_explanation": {
+    "capture_id": "One real source capture identity; original capture and segments stay in one independent group.",
+    "client_id": "Observed DoH endpoint or proxy, with its role documented; no invented end-user identities.",
+    "client_ip": "Verified historical address from capture scenario; not inferred from traffic labels.",
+    "resolvers": "List of verified DoH resolver addresses and TCP ports applicable to this capture.",
+    "capture_start_utc": "Verified monitoring interval start with timezone; never minimum time of client activity.",
+    "capture_end_utc": "Verified monitoring interval end with timezone, bounded by actual packet coverage.",
+    "split": "Preassigned train/validation/test by independent capture before making flows/windows.",
+    "review_status": "Set verified only after actual source/evidence review; root agent can perform this review.",
+    "evidence": "Paths to genuine source metadata, acquisition logs or documented inspection, inside selected project."
+  },
+  "planned_first_dataset": {
+    "source": "CIRA-CIC-DoHBrw-2020",
+    "normal": "Firefox/Chrome benign DoH",
+    "attack_families": [
+      "dns2tcp",
+      "dnscat2",
+      "iodine"
+    ],
+    "provider_candidate": "AdGuard; only a candidate until actual inventory and comparison suitability are checked",
+    "independence": "Do not count simultaneous clients or segments of one original PCAP as independent captures",
+    "original_source": "https://www.unb.ca/cic/datasets/dohbrw-2020.html",
+    "download_form": "https://cicresearch.ca//CICDataset/DoHBrw-2020/"
+  }
+}

@@ -1,0 +1,12 @@
+# Native arm64 environment tested on this Apple Silicon Mac.
+# Original paper does not specify TensorFlow version.
+tensorflow==2.16.2
+numpy==1.26.4
+pandas==2.2.0
+pyarrow==15.0.0
+scikit-learn==1.9.1
+scipy==1.17.1
+joblib==1.6.0
+threadpoolctl==3.7.0
+PyYAML==6.0.3
+matplotlib==3.11.2
